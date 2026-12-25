@@ -108,7 +108,7 @@ function begin(o){ G.kind=o.kind; G.rid=o.id; G.map=o.map; G.last=o; G.mode='pre
 function ready(){ store.set('qor-qoida','1'); G.set=true; if(G.kind==='net')net.put({fn:null,rd:G.rid,race:net.mine.race||null}); screens() }
 const allSet=()=>G.set&&(G.kind!=='net'||G.all.every(a=>a.local||a.gone||net.get(a.id)?.p.rd===G.rid||(net.get(a.id)?.p.rid===G.rid)));
 // qahramonlar: har safar boshqa, takrorlanmaydi
-function pick3(n){ let old=[]; try{old=JSON.parse(store.get('qor-kim')||'[]')}catch{} const L=HERO.map((_,i)=>i),fresh=L.filter(i=>!old.includes(i)).sort(()=>Math.random()-.5),out=fresh.concat(L.filter(i=>!fresh.includes(i))).slice(0,n); store.set('qor-kim',JSON.stringify([...out,...old].slice(0,6))); return out }
+function pick3(n){ let old=[]; try{old=JSON.parse(store.get('qor-kim')||'[]')}catch{} const L=HERO.map((_,i)=>i),fresh=L.filter(i=>!old.includes(i)).sort(()=>Math.random()-.5),out=fresh.concat(L.filter(i=>!fresh.includes(i))).slice(0,n); store.set('qor-kim',JSON.stringify([...out,...old].slice(0,2))); return out }
 const seed=()=>Math.random()*1e9|0, myName=()=>net.clean($('#nick').value);
 const solo=()=>{snd.init();const h=pick3(1);begin({kind:'solo',map:G.map,seed:seed(),roster:[{id:'me',name:myName()||HERO[h[0]].n,hero:h[0],local:1}]})};
 const split=()=>{snd.init();const h=pick3(2);begin({kind:'split',map:G.map,seed:seed(),roster:h.map((q,i)=>({id:''+i,name:HERO[q].n,hero:q,local:1}))})};

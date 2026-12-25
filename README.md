@@ -9,7 +9,8 @@ O‘yin: https://behruzjon1554.github.io/qor-poygasi/
 - `index.html`, `style.css`: sahifa va ko‘rinishi
 - `js/maps.js`: tog‘ shakli, qoyalar, yoriqlar, tuman
 - `js/models.js`: tog‘ yuzasi va materiallar
-- `js/heroes.js`, `heroes.bin`, `heroes.json`: 11 ta qahramon
+- `js/heroes.js`, `riders/`: 5 ta qahramon. Modellar: [mint.gg bepul to‘plami](https://github.com/mintdotgg/free-animated-3d-characters), CC0
+- `heroes.bin`, `heroes.json`: o‘zimiz yasagan eski qahramonlar, hozir ishlatilmaydi
 - `js/world.js`: kamera, qor, ko‘chki, chiroqlar
 - `js/net.js`: telefonlarni ulash va ovoz
 - `js/game.js`: harakat, yiqilish, ekranlar

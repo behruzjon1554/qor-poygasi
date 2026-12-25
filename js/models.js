@@ -75,6 +75,7 @@ const MAT={ ground:ground(ph({normalMap:snowN,specular:col('#56698f'),shininess:
   rock:detail(ph({...bodyO}),[.42,1.0,1.0,.3],'',{far:1}), ice:detail(ph({specular:'#9fc4e6',shininess:80}),[.34,.6,.35,1.0],'outgoingLight+=diffuseColor.rgb*ambientLightColor*.3;',{far:1}), solid:detail(ph(bodyO),[.42,.85,.95,.35],'',{far:1}),
   tree:bent(new T.MeshLambertMaterial({map:cv,alphaTest:.42,side:T.DoubleSide,vertexColors:true})), glow:bent(new T.MeshBasicMaterial({vertexColors:true}),{raw:1}), wall:detail(ph({...bodyO,specular:'#33506e'}),[.16,1.1,.7,.5]),
   cloth:detail(ph({specular:'#20242c',shininess:22}),[3.2,.16,.14,.6],'outgoingLight+=diffuseColor.rgb*.13;'), gloss:bent(ph({specular:'#c8d4e8',shininess:120,side:T.DoubleSide})), skin:detail(ph({specular:'#3a2a22',shininess:26}),[3.,.02,.03,.8],'outgoingLight+=diffuseColor.rgb*.14;/**/'), shine:bent(new T.MeshBasicMaterial({vertexColors:true}),{raw:1}) };
+const rider=m=>{ m.onBeforeCompile=s=>{VERT(s,{});LIT(s,'{float rm=1.-max(0.,dot(normalize(normal),normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(.16+rm*rm*rm*.35)*(ambientLightColor+.15);}')}; m.customProgramCacheKey=()=>'rider'; return m };
 const plain=(o,k={raw:1})=>bent(new T.MeshBasicMaterial(o),k);
 const treeDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:cv,alphaTest:.42,side:T.DoubleSide});
 
@@ -121,7 +122,8 @@ function pose(H,s,z,dt){ H.t+=dt; const t=H.t,k=1-Math.exp(-dt*13),E=(n,to,sp=k)
     else if(s.win)tgt.set(sho.x+.05,sho.y+.40+.06*Math.sin(t*11+j),sho.z+g*.34); else if(Math.abs(w)>.05)tgt.set(sho.x+.12+.28*Math.cos(t*15+j*PI),sho.y+.1+.32*Math.sin(t*15+j*PI),sho.z+g*.3);
     else if(s.flip||(air&&s.spin))tgt.set(.13,j?.42:.2,j?.1:-.36); else if(air)tgt.set(sho.x+.06,sho.y+.06,sho.z+g*.47); else if(s.duck>0)tgt.set(sho.x+.16,sho.y-.24,sho.z+g*.2);
     else tgt.set(sho.x+.13,sho.y-.22+sw-g*s.lean*.05,sho.z+g*(.36+.03*Math.sin(t*3+j)));
-    H.hand[j].lerp(tgt,1-Math.exp(-dt*(s.flip||f?20:12))); pol.set(-.7,-.6,g*.25); ik(H.arms[j],sho,H.hand[j],pol) }
+    H.hand[j].lerp(tgt,1-Math.exp(-dt*(s.flip||f?20:12))); if(H.rig)(H.so||(H.so=[V(),V()]))[j].copy(sho); else {pol.set(-.7,-.6,g*.25); ik(H.arms[j],sho,H.hand[j],pol)} }
+  if(H.rig)H.rig(H,low,H.so);
 }
 
 const tent=c=>{const g=shape(new T.SphereGeometry(1.5,16,8,0,2*PI,0,PI/2),v=>{v.x*=1.25;v.y*=.82},(k,x,y,z)=>k.copy(col(c)).multiplyScalar(Math.abs(Math.abs(x*.8)-Math.abs(z))<.09?.55:.85+.15*noise(x*3,y*3,z*3)));return merge([[g],[new T.CircleGeometry(.5,14),'#2a2320',[0,.42,1.44],[-.28,0,0],[1,1,1]]])};
@@ -151,5 +153,5 @@ const dome=()=>{ const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
 
 const dotTex=tex(64,64,c=>{const g=c.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffffffcc');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,64,64)});
 const puffTex=tex(128,128,(c,w)=>{const r=rng(3);for(let i=0;i<46;i++){const a=r()*7,d=r()**.7*36,x=64+Math.cos(a)*d,y=64+Math.sin(a)*d,s=12+r()*18,g=c.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,'#ffffff40');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,w,w)}});
-M3={T,V,col,U,bent,plain,merge,MAT,treeDepth,pose,S0,newTile,fillTile,HOUSE,WINDOWS,fbm,flagLine,finishGeo,dome,rockGeo,seracGeo,shape,lathe,box,cyl,ball,limb,tint,tex,dotTex,puffTex,noise,shadows:true};
+M3={T,V,col,U,bent,plain,rider,ik,merge,MAT,treeDepth,pose,S0,newTile,fillTile,HOUSE,WINDOWS,fbm,flagLine,finishGeo,dome,rockGeo,seracGeo,shape,lathe,box,cyl,ball,limb,tint,tex,dotTex,puffTex,noise,shadows:true};
 }
