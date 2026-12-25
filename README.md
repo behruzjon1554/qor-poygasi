@@ -1,14 +1,15 @@
 # Qor poygasi
 
-Multfilm qahramonlari bilan Everest, Chimyon va Elbrusdan snoubordda birga tushish. 3 tagacha telefon ulanadi, gaplashib o‘ynaladi, kimdir baqirsa qor ko‘chadi.
+Multfilm qahramonlari bilan Everest, Chimyon va Elbrus cho‘qqisidan snoubordda tushish. Butun tog‘ ochiq: istalgan tomondan tushsa bo‘ladi, marraga birinchi yetgan yutadi. 3 tagacha telefon ulanadi, gaplashib o‘ynaladi, kimdir baqirsa qor ko‘chadi.
 
 O‘yin: https://behruzjon1554.github.io/qor-poygasi/
 
 ## Fayllar
 
 - `index.html`, `style.css`: sahifa va ko‘rinishi
-- `js/maps.js`: tog‘lar, notekis yer, jarliklar, tuman
-- `js/models.js`, `js/heroes.js`: tog‘ bo‘laklari va 10 ta qahramon
+- `js/maps.js`: tog‘ shakli, qoyalar, yoriqlar, tuman
+- `js/models.js`: tog‘ yuzasi va materiallar
+- `js/heroes.js`, `heroes.bin`, `heroes.json`: 11 ta qahramon
 - `js/world.js`: kamera, qor, ko‘chki, chiroqlar
 - `js/net.js`: telefonlarni ulash va ovoz
 - `js/game.js`: harakat, yiqilish, ekranlar
