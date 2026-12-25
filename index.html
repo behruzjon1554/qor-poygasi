@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Qor poygasi</title>
+<meta name="description" content="Everest cho‘qqisidan snoubordda birga tushamiz. 3 tagacha telefon ulanadi, gaplashib o‘ynaladi, baqirsang qor ko‘chadi.">
+<meta name="claude:search" content="Qor poygasi: multfilm qahramonlari bilan Everest, Chimyon va Elbrusdan snoubordda tushish. 3D snowboard descent game in Uzbek with ten original cartoon characters, crevasse jumps, flips, falls, fog, day and night, avalanches, solo or two players on one screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16305e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Qor poygasi"><meta property="og:description" content="Kir, Everestdan birga tushamiz!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="one">
+<canvas id="c" aria-label="Qorli tog‘"></canvas>
+<div id="white0"></div><div id="white1"></div>
+<div id="huds"></div>
+<div id="cut" hidden></div>
+<div class="mir" id="mir0" hidden></div><div class="mir" id="mir1" hidden></div>
+<div id="talk" hidden></div>
+<button id="mic" class="icon mic" aria-label="Mikrofon" hidden></button>
+<button id="hold" class="icon" aria-label="Tanaffus" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
+<div id="hero" hidden><b id="whoami"></b><span id="saying"></span></div>
+
+<div id="top" hidden>
+  <button id="snd" class="icon" aria-label="O‘yin ovozi"></button>
+  <button id="full" class="icon" aria-label="To‘liq ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+
+<main id="menu" hidden>
+  <header><h1>Qor<br> poygasi</h1><p id="invite" hidden>Sheriging seni kutyapti. «Xonaga kirish»ni bos.</p></header>
+  <div class="panel">
+    <div class="maps" id="maps"></div>
+    <div class="acts">
+      <button class="go" id="b-net">Do‘stlar bilan</button>
+      <button class="go white" id="b-two">Bitta ekranda 2 kishi</button>
+      <button class="go white" id="b-one">Yolg‘iz tushish</button>
+    </div>
+    <div class="join"><input id="incode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Xona kodi" placeholder="Xona kodi bormi?"><button id="b-code">Kirish</button></div>
+    <div class="menurow"><button class="alt-b" id="b-help">Qoidalar</button></div>
+  </div>
+</main>
+
+<section id="lobby" hidden>
+  <div class="box">
+    <h2>Birga tushamiz</h2>
+    <p id="net" hidden></p>
+    <div id="codebox" hidden><span id="code"></span><button id="share">Havolani yuborish</button><p>Sheriklaring havolani ochsin yoki shu kodni yozib kirsin.</p></div>
+    <label for="nick">Isming <input id="nick" maxlength="12" autocomplete="off" placeholder="Masalan, Ali"></label>
+    <ul class="ppl" id="peers"></ul>
+    <div class="maps" id="maps2"></div>
+    <div class="talkrow"><button class="icon mic" aria-label="Mikrofon"></button><span id="mict"></span></div>
+    <div class="foot"><button class="go" id="go" disabled>Boshladik</button><button class="go white" id="retry" hidden>Qayta urinish</button><button class="alt-b" id="leave">Orqaga</button></div>
+  </div>
+</section>
+
+<section class="card" id="rules" hidden><ul id="rlist"></ul><button class="go" id="ready">Tayyorman</button></section>
+<section class="card" id="pause" hidden><h2>Tanaffus</h2><button class="go" id="resume">Davom etish</button><button class="alt-b" id="quit">Bosh ekranga chiqish</button></section>
+<section class="card" id="end" hidden><h2>Yetib keldik!</h2><p id="far"></p><ul class="ppl" id="list"></ul><button class="go" id="again">Yana tushamiz</button><button class="alt-b" id="home">Bosh ekran</button></section>
+<div id="wait" hidden>Tog‘ tayyorlanmoqda<div class="bar"><b></b></div></div>
+<div id="load"><h1>Qor<br>poygasi</h1><p>Tog‘ga chiqyapmiz…</p><div class="bar"><b></b></div></div>
+<section id="fail" hidden><h1>3D ochilmadi</h1><p>Brauzer 3D grafikani ishga tushira olmadi. Sahifani yangila yoki uni Chrome, Safari kabi yangi brauzerda och.</p></section>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="js/base.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/models.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/world.js"></script>
+<script src="js/net.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
