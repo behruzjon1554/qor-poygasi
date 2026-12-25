@@ -75,7 +75,7 @@ const MAT={ ground:ground(ph({normalMap:snowN,specular:col('#56698f'),shininess:
   rock:detail(ph({...bodyO}),[.42,1.0,1.0,.3],'',{far:1}), ice:detail(ph({specular:'#9fc4e6',shininess:80}),[.34,.6,.35,1.0],'outgoingLight+=diffuseColor.rgb*ambientLightColor*.3;',{far:1}), solid:detail(ph(bodyO),[.42,.85,.95,.35],'',{far:1}),
   tree:bent(new T.MeshLambertMaterial({map:cv,alphaTest:.42,side:T.DoubleSide,vertexColors:true})), glow:bent(new T.MeshBasicMaterial({vertexColors:true}),{raw:1}), wall:detail(ph({...bodyO,specular:'#33506e'}),[.16,1.1,.7,.5]),
   cloth:detail(ph({specular:'#20242c',shininess:22}),[3.2,.16,.14,.6],'outgoingLight+=diffuseColor.rgb*.13;'), gloss:bent(ph({specular:'#c8d4e8',shininess:120,side:T.DoubleSide})), skin:detail(ph({specular:'#3a2a22',shininess:26}),[3.,.02,.03,.8],'outgoingLight+=diffuseColor.rgb*.14;/**/'), shine:bent(new T.MeshBasicMaterial({vertexColors:true}),{raw:1}) };
-const rider=m=>{ m.onBeforeCompile=s=>{VERT(s,{});LIT(s,'{float rm=1.-max(0.,dot(normalize(normal),normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(.16+rm*rm*rm*.35)*(ambientLightColor+.15);}')}; m.customProgramCacheKey=()=>'rider'; return m };
+const rider=m=>{ m.onBeforeCompile=s=>{VERT(s,{});LIT(s,'{float rm=1.-max(0.,dot(normalize(normal),normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(.55+rm*rm*rm*.6)*(ambientLightColor+.30);}')}; m.customProgramCacheKey=()=>'rider'; return m };
 const plain=(o,k={raw:1})=>bent(new T.MeshBasicMaterial(o),k);
 const treeDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:cv,alphaTest:.42,side:T.DoubleSide});
 
